@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Penetration Testing Services | Hoplon Infosec</title>
+  <meta name="description" content="Understand penetration testing services for modern businesses: why it matters, types, process, and benefits—presented in a clean, responsive, accessible UI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: rgba(255, 255, 255, 0.06);
+      --card: rgba(255, 255, 255, 0.08);
+      --text: #e6eaf2;
+      --muted: #b7c0d1;
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #6ee7ff; /* cyan */
+      --accent-2: #8b5cf6; /* violet */
+      --success: #34d399;
+      --shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.04);
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 12px;
+      --container: 1080px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f8fb;
+        --surface: rgba(15, 23, 42, 0.03);
+        --card: #ffffff;
+        --text: #0b132b;
+        --muted: #4b5563;
+        --border: rgba(2, 6, 23, 0.08);
+        --shadow: 0 10px 30px rgba(2,6,23,.06), inset 0 0 0 1px rgba(2,6,23,.04);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(110,231,255,.18), transparent 60%),
+                  radial-gradient(1000px 500px at 10% -20%, rgba(139,92,246,.16), transparent 60%),
+                  var(--bg);
+      line-height: 1.6;
+      letter-spacing: 0.02px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(180%) blur(12px);
+      background: linear-gradient(to bottom, rgba(11,16,32,.75), rgba(11,16,32,.35));
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { max-width: var(--container); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight: 700; letter-spacing: .4px; }
+    .badge { display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 12px; color: var(--muted); }
+
+    /* Hero */
+    .hero { position: relative; }
+    .hero-inner { max-width: var(--container); margin: 0 auto; padding: 72px 20px 36px; display:grid; gap: 26px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:10px; font-size: 12px; color: var(--muted); border:1px solid var(--border); border-radius:999px; padding:6px 12px; background: var(--surface); }
+    .spark { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 0 4px rgba(110,231,255,.14), 0 0 28px rgba(139,92,246,.45); }
+    h1 { margin: 0; font-size: clamp(28px, 3.5vw, 52px); line-height: 1.12; letter-spacing: -0.6px; }
+    .hero p { margin: 0; font-size: 17px; color: var(--muted); max-width: 70ch; }
+    .cta { display:flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+    .btn { appearance:none; border:none; cursor:pointer; padding: 12px 16px; border-radius: 12px; font-weight: 600; transition: transform .08s ease, box-shadow .2s ease, background .3s ease; text-decoration: none; }
+    .btn-primary { color:#081018; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 20px rgba(110,231,255,.2), 0 6px 18px rgba(139,92,246,.18); }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+    /* Layout */
+    .section { max-width: var(--container); margin: 0 auto; padding: 36px 20px; }
+    .section h2 { font-size: clamp(22px, 2.6vw, 32px); margin: 0 0 14px; letter-spacing: -.2px; }
+    .lede { color: var(--muted); margin-bottom: 20px; }
+
+    /* Cards & grid */
+    .grid { display: grid; gap: 16px; }
+    @media (min-width: 720px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .card { background: linear-gradient(180deg, var(--card), rgba(255,255,255,0.02)); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 18px; box-shadow: var(--shadow); }
+    .card h3 { margin: 8px 0 6px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); }
+
+    /* Icon circle */
+    .ic { width: 36px; height: 36px; display:grid; place-items:center; border-radius: 12px; background: radial-gradient(120% 120% at 20% 20%, rgba(255,255,255,.22), rgba(255,255,255,.02)); border: 1px solid var(--border); box-shadow: inset 0 -10px 16px rgba(0,0,0,.12), inset 0 0 0 1px rgba(255,255,255,.06); }
+    svg { display:block }
+
+    /* List styles */
+    ul.clean { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    ul.clean li { display:flex; gap:12px; align-items:flex-start; background: var(--surface); border: 1px solid var(--border); padding: 12px 14px; border-radius: var(--radius-lg); }
+    .tick { flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 6px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display:grid; place-items:center; }
+    .tick svg { width: 14px; height: 14px; }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 22px; }
+    .timeline::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); opacity: .7; border-radius: 2px; }
+    .step { position: relative; padding: 12px 12px 12px 16px; margin-bottom: 10px; border: 1px dashed var(--border); border-radius: var(--radius-md); background: var(--surface); }
+    .dot { position: absolute; left: -3px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 16px rgba(110,231,255,.4); }
+
+    /* Callout */
+    .callout { display:flex; gap:14px; align-items:flex-start; background: linear-gradient(180deg, rgba(52, 211, 153, .12), rgba(52, 211, 153, .05)); border: 1px solid rgba(52,211,153,.35); padding: 16px; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+
+    /* Footer */
+    footer { max-width: var(--container); margin: 40px auto 80px; padding: 0 20px; color: var(--muted); display:flex; justify-content:space-between; align-items:center; gap: 12px; }
+    .tag { font-size: 12px; padding: 6px 10px; border:1px solid var(--border); border-radius: 999px; background: var(--surface); }
+
+    /* Small niceties */
+    .gradient-text { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 24px 0; }
+    .kicker { color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .18em; font-size: 11px; }
+
+    /* Accessibility */
+    a:focus, button:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="ic" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.77 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" fill="currentColor" opacity=".9"/></svg>
+        </div>
+        <span>Hoplon Infosec</span>
+      </div>
+      <span class="badge" aria-label="Page status">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 12a9 9 0 1018 0 9 9 0 10-18 0zm9-6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        5 min read
+      </span>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow"><span class="spark" aria-hidden="true"></span>Security Services</span>
+        <h1>Understanding <span class="gradient-text">Penetration Testing Services</span> for Modern Businesses</h1>
+        <p>Cyberattacks aren’t just a big‑company problem. SMBs get targeted too—often because of weak configurations or outdated systems. A single gap can mean stolen data, financial loss, and damaged trust. <a href="https://hoploninfosec.com/cyber-security-penetration-testing/" target="_blank" rel="noopener">Penetration testing</a> reveals these gaps before attackers do.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What it involves -->
+    <section class="section" id="involves">
+      <h2>What Penetration Testing Services Involve</h2>
+      <p class="lede">A penetration test is a controlled exercise where security professionals simulate the tactics of a cybercriminal. It’s not just about detecting vulnerabilities—it demonstrates how weaknesses can be chained to compromise systems or steal data.</p>
+      <div class="grid grid-3">
+        <article class="card" aria-label="Human-driven analysis">
+          <div class="ic" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a6 6 0 00-6 6v3H5a3 3 0 000 6h14a3 3 0 000-6h-1V9a6 6 0 00-6-6z" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3>Human‑Driven Analysis</h3>
+          <p>Goes beyond automated scanning to uncover nuanced, real‑world attack paths.</p>
+        </article>
+        <article class="card" aria-label="Risk demonstration">
+          <div class="ic" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Risk Demonstration</h3>
+          <p>Shows how vulnerabilities combine to impact data, operations, and trust.</p>
+        </article>
+        <article class="card" aria-label="Actionable outcomes">
+          <div class="ic" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6l-11 11-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Actionable Outcomes</h3>
+          <p>Produces a prioritized roadmap to strengthen resilience effectively.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="divider" role="separator" aria-hidden="true"></div>
+
+    <!-- Why it matters -->
+    <section class="section" id="why">
+      <h2>Why Penetration Testing Matters</h2>
+      <ul class="clean" aria-label="Key risks and drivers">
+        <li>
+          <span class="tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#0b1020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>The risk of data breaches from unpatched systems or weak passwords</div>
+        </li>
+        <li>
+          <span class="tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#0b1020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>Ransomware that disrupts operations and demands payment</div>
+        </li>
+        <li>
+          <span class="tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#0b1020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>Compliance requirements from frameworks like PCI DSS, HIPAA, or ISO&nbsp;27001</div>
+        </li>
+        <li>
+          <span class="tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#0b1020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>Loss of customer confidence after a publicized incident</div>
+        </li>
+      </ul>
+      <p class="lede" style="margin-top:14px">By arranging penetration testing, businesses can identify weaknesses early, test response capabilities, and provide assurance to regulators, partners, and clients.</p>
+    </section>
+
+    <div class="divider" role="separator" aria-hidden="true"></div>
+
+    <!-- Types -->
+    <section class="section" id="types">
+      <div class="kicker">Coverage</div>
+      <h2>Different Types of Penetration Testing</h2>
+      <p class="lede">Pen testing adapts to different environments. Common examples include:</p>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 5h18v6H3zM3 13h18v6H3z" stroke="currentColor" stroke-width="2"/></svg></div>
+          <h3>Network Testing</h3>
+          <p>Finds insecure ports, misconfigurations, and access control issues.</p>
+        </article>
+        <article class="card">
+          <div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h16v14H4z" stroke="currentColor" stroke-width="2"/><path d="M4 9h16M9 5v14" stroke="currentColor"/></svg></div>
+          <h3>Web Application Testing</h3>
+          <p>Checks for SQL injection, XSS, auth flaws, and business logic issues.</p>
+        </article>
+        <article class="card">
+          <div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h16M4 12h16M4 18h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <h3>API Testing</h3>
+          <p>Validates data handling, authentication flows, and authorization.</p>
+        </article>
+        <article class="card">
+          <div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l7 4v12l-7 4-7-4V6l7-4z" stroke="currentColor" stroke-width="2"/></svg></div>
+          <h3>Wireless Testing</h3>
+          <p>Detects weak encryption or unauthorized devices on Wi‑Fi networks.</p>
+        </article>
+        <article class="card">
+          <div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 15V6a2 2 0 00-2-2H8l-5 5v6a2 2 0 002 2h5" stroke="currentColor" stroke-width="2"/><path d="M18 21l3-3m0 0l-3-3m3 3H9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <h3>Social Engineering</h3>
+          <p>Measures staff resilience against phishing and pretexting tactics.</p>
+        </article>
+        <article class="card">
+          <div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M7 17l10-10" stroke="currentColor" stroke-width="2"/></svg></div>
+          <h3>Red Team Exercises</h3>
+          <p>Simulates advanced, multi‑layered attacks across people, process, and tech.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="divider" role="separator" aria-hidden="true"></div>
+
+    <!-- Process -->
+    <section class="section" id="process">
+      <div class="kicker">Methodology</div>
+      <h2>How a Typical Engagement Works</h2>
+      <div class="timeline" aria-label="Penetration testing steps">
+        <div class="step"><span class="dot" aria-hidden="true"></span><strong>Scoping & Planning</strong> — define assets, objectives, and rules of engagement</div>
+        <div class="step"><span class="dot" aria-hidden="true"></span><strong>Reconnaissance</strong> — gather intelligence about the target environment</div>
+        <div class="step"><span class="dot" aria-hidden="true"></span><strong>Exploitation</strong> — test vulnerabilities in a safe, controlled manner</div>
+        <div class="step"><span class="dot" aria-hidden="true"></span><strong>Post‑Exploitation</strong> — explore privilege escalation and lateral movement</div>
+        <div class="step"><span class="dot" aria-hidden="true"></span><strong>Reporting & Debrief</strong> — provide findings, risk ratings, and remediation advice</div>
+      </div>
+      <p class="lede" style="margin-top: 14px">The outcome isn’t just a list of issues—it’s a clear roadmap for hardening defenses against real‑world attacks.</p>
+    </section>
+
+    <div class="divider" role="separator" aria-hidden="true"></div>
+
+    <!-- Benefits -->
+    <section class="section" id="benefits">
+      <h2>Benefits for Organizations</h2>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>Visibility</h3>
+          <p>Understand exactly how attackers could compromise systems and data.</p>
+        </article>
+        <article class="card">
+          <h3>Prioritized Remediation</h3>
+          <p>Get clear, impactful recommendations to reduce risk efficiently.</p>
+        </article>
+        <article class="card">
+          <h3>Compliance Support</h3>
+          <p>Generate evidence for audits and regulatory requirements.</p>
+        </article>
+        <article class="card">
+          <h3>Stakeholder Confidence</h3>
+          <p>Build trust with customers, partners, and leadership teams.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="divider" role="separator" aria-hidden="true"></div>
+
+    <!-- Conclusion / CTA -->
+    <section class="section" id="conclusion">
+      <div class="callout" role="note">
+        <div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 9v4m0 4h.01M12 2a10 10 0 100 20 10 10 0 000-20z" stroke="currentColor" stroke-width="2"/></svg></div>
+        <div>
+          <p style="margin:0 0 6px"><strong>Cybersecurity is more than box‑ticking.</strong> Threats evolve daily. Penetration tests let you view systems like an attacker—and fix issues before they become costly incidents.</p>
+          <p style="margin:0">At <a href="https://hoploninfosec.com/" target="_blank" rel="noopener"><strong>Hoplon</strong></a>, we bring deep expertise, proven methodologies, and a commitment to actionable results. Whether you need to validate your security posture, prepare for compliance, or strengthen stakeholder trust, our penetration testing services safeguard your business.</p>
+          <div class="cta" style="margin-top:12px">
+            <a class="btn btn-primary" href="https://hoploninfosec.com/contact/" target="_blank" rel="noopener">Request an Assessment</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="tag">© <span id="year"></span> Hoplon Infosec</span>
+    <span class="tag">Built with accessible, responsive UI</span>
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
